@@ -1,0 +1,21 @@
+build/
+*.iml
+.gradle/
+.idea/
+keys/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 构建工具（16MB 的 r8.jar，按 README 自行下载）
+/tools/
+# 2026-11-21 ticket01: probe 实验台纳入构建并纳入版本控制（裁决见 .wiki/conventions）
+
+# 构建产物：./build.sh 从 app/server-remote/ 生成后塞进 APK assets，不入库
+/app/assets/macdesk-remote.dex
+
+# 内部工程笔记（专题 spec / evidence 日志：含真机序列号、内网 IP、抓包与 dumpsys 实录）
+# 不随公开仓库发布；本地保留。
+.pi/
+.wiki/
