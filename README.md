@@ -49,6 +49,15 @@ export ANDROID_SDK_ROOT=$HOME/android-sdk   # 需要 build-tools 37 + platform a
 | 平台签名 + priv-app 安装 | ✅ 同上（不依赖 Shizuku） |
 | 都没有 | ⚠️ 退化成应用内非可信屏：**子页面会逃逸到手机主屏**，托管能力受限 |
 
+**构建依赖说明**
+
+- SDK 侧：`build-tools 37`（aapt2 / aidl / d8 / zipalign / apksigner）+ `platforms/android-37`。
+- `libs/shizuku-*.jar`：来自 [Shizuku](https://github.com/RikkaApps/Shizuku)（仅用于编 AIDL/API，
+  运行时不打包进 APK 依赖）。
+- 可选 `tools/r8.jar`（[R8](https://r8.googlesource.com/r8)）：build-tools 自带的 `d8` 在 Shizuku 的
+  AIDL jar 上会 `internal error`，`build.sh` 会优先用 `tools/r8.jar`；没有则退回 `d8`（可能失败）。
+  放到 `tools/r8.jar` 即可（该目录不入库）。
+
 `./build.sh install` 在部分 ROM 上会静默失败（小米/HyperOS 报 `INSTALL_FAILED_USER_RESTRICTED`），兜底：
 
 ```bash
