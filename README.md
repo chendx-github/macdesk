@@ -197,6 +197,11 @@ adb logcat | grep -E "svc: 建屏|svc: 救援|mouse MOVE|鼠标自愈|uhid"
 
 ---
 
-## 10. 许可
+## 10. 相关项目
+
+- **[androdesk](https://github.com/chendx-github/androdesk)** —— 同一套思路的桌面端移植：
+  把 Android 上的 App 通过 USB + adb 显示成 PC 上的自绘窗口（C++/Qt6 + 设备端 app_process + H.264）。
+
+## 11. 许可
 
 暂未选择开源许可证（默认保留所有权利）。如需 MIT / Apache-2.0，改这一节即可。
