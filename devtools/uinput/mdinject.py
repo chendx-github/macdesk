@@ -6,9 +6,9 @@
   mdinject tap <lx> <ly>     单击
   mdinject sw <x1> <y1> <x2> <y2>
 """
-import subprocess, sys, time
+import os, subprocess, sys, time
 
-DEV = "2797e550"
+DEV = os.environ.get("ANDROID_SERIAL", "")   # 用法：ANDROID_SERIAL=<你的设备序列号> ./mdinject.py
 NAT_W, NAT_H = 1080, 2400
 
 EV_SYN, EV_KEY, EV_ABS = 0x00, 0x01, 0x03

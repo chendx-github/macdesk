@@ -368,7 +368,7 @@ public class AdbConnection implements Closeable {
 		 * adbd 对 `shell:chmod …` 这类命令是 OKAY → WRTE → CLSE 连着发的，等我们被唤醒时
 		 * 流已经关闭了，但它是成功执行完才关的。真正的拒绝只会以 CLSE(arg0=0) 出现，
 		 * 也就是从来没拿到过对端 id —— 用 remoteId 判才有区分度。
-		 * 实测（模拟器 10.20.15.242:6555）：修之前连续开几次 shell 流就必然误报
+		 * 实测（模拟器 adb over TCP 端口）：修之前连续开几次 shell 流就必然误报
 		 * "Stream open actively rejected by remote peer"，修后正常。 */
 		if (stream.isClosed() && stream.getRemoteId() <= 0)
 			throw new ConnectException("Stream open actively rejected by remote peer");

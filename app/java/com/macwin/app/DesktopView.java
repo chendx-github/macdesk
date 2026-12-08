@@ -2352,7 +2352,7 @@ public class DesktopView extends View {
      * <pre>
      * am broadcast -a com.macwin.app.DEBUG \
      *   --es push_local /data/local/tmp/fpsprobe.apk \
-     *   --es push_dest  /data/local/tmp/fpsprobe.apk [--es target usb:s:2797e550]
+     *   --es push_dest  /data/local/tmp/fpsprobe.apk [--es target usb:s:<serial>]
      * </pre>
      * 为什么需要：远端的 adb 通道在宿主内部，没有外部 adb，装探针只能走这条 sync 推送。
      */

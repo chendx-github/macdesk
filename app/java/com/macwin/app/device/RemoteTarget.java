@@ -114,7 +114,7 @@ public final class RemoteTarget {
         //   原因：小米机在"USB 用途 / 复合配置"切换时 idProduct 会变（实测 18d1:2d01 ↔ 18d1:4e11），
         //   把 pid 写进 key 的后果是同一台手机在设备表里裂成 2~3 行，而且"当前这一行"往往不是
         //   那个 state=已连接 的旧行 → 点它拿不到 App 列表、也连不上（用户实测就是这么"用不了"）。
-        //   序列号是稳定的（2797e550 / 6a19a37c），vid:pid 只用于展示。
+        //   序列号是稳定的（同一台设备恒定），vid:pid 只用于展示。
         String sr = serial == null ? "" : serial.trim();
         if (!sr.isEmpty()) return "usb:s:" + sr.replace(':', '_').replace(' ', '_');
         return "usb:" + usbId(vid, pid);   // 真拿不到序列号（未授权时）只能退化成 vid:pid

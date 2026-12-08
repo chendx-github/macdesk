@@ -6,9 +6,9 @@
   mdmouse.py click             左键单击
   mdmouse.py click <n>          连点 n 次
 """
-import subprocess, sys
+import os, subprocess, sys
 
-DEV = "2797e550"
+DEV = os.environ.get("ANDROID_SERIAL", "")   # 用法：ANDROID_SERIAL=<你的设备序列号> ./mdmouse.py
 EV_SYN, EV_KEY, EV_REL = 0x00, 0x01, 0x02
 REL_X, REL_Y = 0x00, 0x01
 BTN_LEFT, BTN_RIGHT, BTN_MIDDLE = 0x110, 0x111, 0x112
